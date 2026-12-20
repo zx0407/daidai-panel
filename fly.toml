@@ -1,0 +1,26 @@
+# fly.toml app configuration file generated for daidai-panel on 2026-12-19T13:13:17Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'daidai-panel'
+primary_region = 'sjc'
+
+[build]
+image = "linzixuanzz/daidai-panel:latest"
+
+[http_service]
+  internal_port = 5700
+  force_https = true
+  auto_stop_machines = 'off'
+  auto_start_machines = true
+
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '2048mb'
+  
+[[mounts]]
+source = "dumb_data"
+destination = "/app/Dumb-Panel"
+
+
